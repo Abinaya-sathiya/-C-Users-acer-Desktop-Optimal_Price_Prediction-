@@ -1,0 +1,21 @@
+
+OPTIMAL PRICE PREDICTION
+MODEL EVALUATION SUMMARY
+
+Test Samples: 25729
+
+MAE: 7.7294
+MSE: 95.9026
+RMSE: 9.7930
+R2 Score: 0.9412
+Adjusted R2: 0.9411
+MAPE (%): 9.9572
+
+Residual Mean: -0.0843
+Residual Standard Deviation: 9.7926
+
+Underpredictions: 12707
+Overpredictions: 13022
+Exact Predictions: 0
+
+MODEL EVALUATION COMPLETED.

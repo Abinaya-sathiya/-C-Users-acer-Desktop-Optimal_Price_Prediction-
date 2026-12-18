@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+EDA Metric,Result
+Total Records,128641
+Total Features,30
+Numerical Features,24
+Categorical Features,6
+Missing Values,109367
+Duplicate Rows,0
+Target Variable,optimal_price_usd

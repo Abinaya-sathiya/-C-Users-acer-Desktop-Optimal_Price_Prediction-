@@ -1,0 +1,24 @@
+,Correlation with Optimal Price
+unit_cost_usd,0.9546995150842471
+msrp_usd,0.9187927507388726
+demand_strength_score,0.12632301512853966
+competitor_price_index,0.0815789755007987
+channel_strength_score,0.003883857329331752
+trend_score,0.0037469616696342582
+competitor_count,0.0028267857239840087
+seasonality_index,0.0021824377084950657
+brand_strength_score,0.0012434845249684255
+profit_margin_pct,0.0011745799264161166
+supplier_reliability_score,0.0007646010308985797
+inventory_turnover_ratio,0.0006432898828329338
+return_rate_pct,0.0004448209225686415
+lead_time_days,-0.0001941532117613223
+promotion_effectiveness_score,-0.00020422133015223865
+data_drift_indicator,-0.0007306809076480295
+discount_pct,-0.0011724273133525292
+ecommerce_share_pct,-0.0013624964615293654
+monthly_sales_units,-0.0018311046626855068
+customer_rating,-0.0019139080749646514
+marketing_spend_usd,-0.003105802212032382
+warehouse_depth_units,-0.0695295638736621
+price_elasticity_index,-0.09982187771637813

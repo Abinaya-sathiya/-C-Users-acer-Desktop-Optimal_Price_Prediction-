@@ -1,0 +1,11 @@
+Metric,Value
+Original Dataset Rows,128641
+Original Dataset Columns,33
+Training Records,102912
+Testing Records,25729
+Original Numerical Features,27
+Original Categorical Features,5
+Processed Training Features,48
+Processed Testing Features,48
+Target Variable,optimal_price_usd
+Train-Test Split,80% Training / 20% Testing
