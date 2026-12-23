@@ -1,41 +1,82 @@
+
 # ============================================================
-# 1. IMPORT LIBRARIES
+# OPTIMAL PRICE PREDICTION
+# FINAL DECISION TREE MODEL TRAINING
 # ============================================================
 
 import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
+import joblib
 
 from pathlib import Path
 from sklearn.tree import DecisionTreeRegressor
-from sklearn.metrics import (
-    mean_absolute_error,
-    mean_squared_error,
-    r2_score
-)
 
 # ============================================================
-# 2. DEFINE PROJECT PATHS
+# 1. PROJECT PATH
 # ============================================================
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent.parent
 
-PREPROCESSING_DIR = ROOT / "reports" / "preprocessing"
+DATA_FOLDER = ROOT / "reports" / "preprocessing"
+MODEL_FOLDER = ROOT / "models"
 
-OUTPUT_DIR = ROOT / "reports" / "model_training"
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+MODEL_FOLDER.mkdir(parents=True, exist_ok=True)
 
 # ============================================================
-# 3. LOAD PREPROCESSED DATA
+# 2. LOAD PROCESSED TRAINING DATA
 # ============================================================
 
 train_data = pd.read_csv(
-    PREPROCESSING_DIR / "processed_train_data.csv"
+    DATA_FOLDER / "processed_train_data.csv"
 )
 
-test_data = pd.read_csv(
-    PREPROCESSING_DIR / "processed_test_data.csv"
+print("Training Dataset Loaded Successfully!")
+print("Training Shape:", train_data.shape)
+
+# ============================================================
+# 3. SEPARATE FEATURES AND TARGET
+# ============================================================
+
+TARGET = "optimal_price_usd"
+
+X_train = train_data.drop(columns=[TARGET])
+y_train = train_data[TARGET]
+
+print("Number of Features:", X_train.shape[1])
+
+# ============================================================
+# 4. FINAL TUNED DECISION TREE MODEL
+# ============================================================
+
+model = DecisionTreeRegressor(
+    max_depth=12,
+    max_features=None,
+    min_samples_leaf=20,
+    min_samples_split=50,
+    random_state=42
 )
 
-print("Training data:", train_data.shape)
-print("Testing data:", test_data.shape)
+# ============================================================
+# 5. TRAIN MODEL
+# ============================================================
+
+print("\nTraining Final Decision Tree Model...")
+
+model.fit(X_train, y_train)
+
+print("Model Training Completed Successfully!")
+
+# ============================================================
+# 6. SAVE MODEL
+# ============================================================
+
+model_path = MODEL_FOLDER / "decision_tree_tuned.pkl"
+
+joblib.dump(
+    model,
+    model_path
+)
+
+print("\nFinal Model Saved Successfully!")
+print("Model Location:", model_path)
+
+print("\nTraining Process Completed!")
